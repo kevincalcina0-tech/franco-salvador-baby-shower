@@ -1,5 +1,3 @@
--- Reemplazo de reserve_gifts: evita la ambigüedad entre el parámetro de salida gift_id
--- y la columna gift_id de gift_reservations.
 create or replace function public.reserve_gifts(p_guest_id uuid, p_gift_ids text[])
 returns table(gift_id text, reserved boolean)
 language plpgsql
