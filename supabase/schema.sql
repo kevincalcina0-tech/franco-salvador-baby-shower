@@ -1,7 +1,3 @@
--- Baby Shower de Franco Salvador
--- Ejecuta TODO este archivo en Supabase > SQL Editor > New query.
--- Publicación preparada para invitados anónimos con permisos mínimos.
-
 create extension if not exists pgcrypto;
 
 create table if not exists public.guest_confirmations (
@@ -182,7 +178,3 @@ $$;
 
 revoke all on function public.reserve_gifts(uuid, text[]) from public;
 grant execute on function public.reserve_gifts(uuid, text[]) to anon, authenticated;
-
--- Importante: no conceder SELECT a anon/authenticated sobre guest_confirmations
--- ni gift_reservation_details. Solo el propietario del proyecto podrá revisarlas
--- desde el Dashboard de Supabase hasta que configuremos un panel de administración seguro.
