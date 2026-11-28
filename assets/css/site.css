@@ -8,7 +8,7 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
 
-/* Ilustraciones integradas desde assets/images; sin galería independiente. */
+
 .welcome-picture-wrap{isolation:isolate}
 .welcome-stars{position:absolute;z-index:0;width:min(92%,390px);height:100%;max-height:320px;object-fit:contain;opacity:.34;pointer-events:none;filter:drop-shadow(0 8px 16px #0758b822)}
 .details-panel{position:relative}
