@@ -50,6 +50,8 @@
   let isDemoMode = true;
   let reservedGiftIds = new Set();
   let demoReservedGiftIds = new Set();
+  // Mantiene visible el total reservado por este invitado durante esta visita.
+  let myReservedGiftIds = new Set();
   let toastTimer = null;
 
   function toast(message) {
@@ -65,9 +67,11 @@
   }
 
   function updateCounter() {
-    const count = getSelectedGiftIds().length;
-    giftCounter.innerHTML = `<strong>${count}</strong><span>${count === 1 ? 'seleccionado' : 'seleccionados'}</span>`;
-    reserveButton.disabled = !attendanceConfirmed || count === 0;
+    const selectedCount = getSelectedGiftIds().length;
+    const totalForThisVisit = myReservedGiftIds.size + selectedCount;
+    giftCounter.innerHTML = `<strong>${totalForThisVisit}</strong><span>${totalForThisVisit === 1 ? 'regalo en tu lista' : 'regalos en tu lista'}</span>`;
+    // El botón solo se habilita cuando hay una selección nueva pendiente de reservar.
+    reserveButton.disabled = !attendanceConfirmed || selectedCount === 0;
   }
 
   function renderGifts() {
@@ -81,6 +85,7 @@
       input.type = 'checkbox';
       input.value = gift.id;
       input.disabled = reserved || !attendanceConfirmed;
+      input.setAttribute('aria-label', `Seleccionar ${gift.name}`);
       input.addEventListener('change', () => {
         label.classList.toggle('selected', input.checked);
         updateCounter();
@@ -263,12 +268,18 @@
         if (error) throw error;
         const successes = (data || []).filter(row => row.reserved).map(row => row.gift_id);
         const conflicts = (data || []).filter(row => !row.reserved).map(row => row.gift_id);
-        successes.forEach(id => reservedGiftIds.add(id));
+        successes.forEach(id => {
+          reservedGiftIds.add(id);
+          myReservedGiftIds.add(id);
+        });
         renderGifts();
         giftStatus.textContent = `${successes.length} regalo(s) reservado(s) a nombre de ${guestName}.${conflicts.length ? ` ${conflicts.length} ya habían sido elegidos por otra persona.` : ''}`;
         toast(conflicts.length ? 'Algunos regalos ya habían sido reservados. Revisa la lista.' : '¡Tus regalos quedaron reservados!');
       } else {
-        selected.forEach(id => demoReservedGiftIds.add(id));
+        selected.forEach(id => {
+          demoReservedGiftIds.add(id);
+          myReservedGiftIds.add(id);
+        });
         renderGifts();
         giftStatus.textContent = `Vista previa: ${selected.length} regalo(s) marcados en este navegador para ${guestName}. No es una reserva compartida.`;
         toast('Selección de prueba realizada. Falta conectar Supabase.');
