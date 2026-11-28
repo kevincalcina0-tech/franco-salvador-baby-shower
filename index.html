@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0758b8">
+  <meta name="description" content="Invitación digital al Baby Shower de Franco Salvador.">
+  <title>Franco Salvador | El pequeño jefe está en camino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Nunito+Sans:wght@400;600;700;800;900;1000&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <div class="sky-bg" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="cloud cloud-a" aria-hidden="true"></div>
+  <div class="cloud cloud-b" aria-hidden="true"></div>
+  <div class="cloud cloud-c" aria-hidden="true"></div>
+
+  <!-- PANTALLA 1: portada de aceptación -->
+  <main id="coverScreen" class="screen cover-screen active">
+    <div class="cover-content">
+      <div class="stamp"><span class="stamp-dot"></span> BABY CORP. · COMUNICADO ESPECIAL</div>
+      <p class="cover-kicker">LA DIRECCIÓN TIENE EL AGRADO DE INVITARTE</p>
+      <h1 class="cover-title">¡EL JEFE<br><span>ESTÁ EN CAMINO!</span></h1>
+      <div class="cover-art-frame">
+        <div class="cover-art-glow"></div>
+        <img class="cover-art" src="assets/images/franco-jefe.webp" alt="Ilustración del pequeño jefe con traje y corbata">
+        <span class="floating-star star-one">✦</span>
+        <span class="floating-star star-two">✧</span>
+        <span class="floating-star star-three">✦</span>
+      </div>
+      <div class="cover-name">FRANCO <strong>SALVADOR</strong></div>
+      <p class="cover-copy">Una misión muy importante: celebrar la llegada de nuestro pequeño jefe.</p>
+      <button id="acceptInvite" class="primary-button" type="button">¡SÍ, ALLÍ ESTARÉ! <span>↗</span></button>
+      <p class="cover-footnote">ABRE TU INVITACIÓN Y DESCUBRE LOS DETALLES</p>
+    </div>
+  </main>
+
+  <!-- PANTALLA 2: toda la información en una sola página -->
+  <section id="inviteScreen" class="screen invite-screen" aria-labelledby="inviteHeading" hidden>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">FRANCO <span>SALVADOR</span><small>THE LITTLE BOSS</small></div>
+        <button class="music-button" id="musicToggle" type="button" aria-pressed="false"><span class="music-icon">♫</span><span id="musicLabel">Música pendiente</span></button>
+      </header>
+
+      <section class="welcome-card">
+        <div class="welcome-copy">
+          <div class="eyebrow">✦ INVITACIÓN OFICIAL · BABY SHOWER ✦</div>
+          <h2 id="inviteHeading" class="welcome-title">¡BIENVENIDO<br><span>A BABY CORP.!</span></h2>
+          <p>La oficina del amor está preparando una celebración muy especial. Acompáñanos a darle la bienvenida a <strong>Franco Salvador</strong>, nuestro próximo gran jefe.</p>
+          <div class="welcome-ribbon">TU PRESENCIA ES EL MEJOR REGALO</div>
+        </div>
+        <div class="welcome-picture-wrap">
+          <div class="picture-orbit orbit-one"></div>
+          <div class="picture-orbit orbit-two"></div>
+          <img src="assets/images/franco-jefe.webp" class="welcome-picture" alt="El pequeño jefe de Baby Corp.">
+          <span class="picture-badge">CEO<br>EN<br>ENTRENAMIENTO</span>
+        </div>
+      </section>
+
+      <section class="event-strip" aria-label="Datos del evento">
+        <article class="event-chip"><span class="chip-icon">📅</span><div><small>FECHA</small><strong>7 de noviembre de 2026</strong><em class="date-warning">Fecha por confirmar</em></div></article>
+        <article class="event-chip"><span class="chip-icon">🕒</span><div><small>HORA</small><strong>Por confirmar</strong></div></article>
+        <article class="event-chip"><span class="chip-icon">📍</span><div><small>LUGAR</small><strong>Dirección pendiente</strong></div></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel rsvp-panel" id="rsvpSection">
+          <div class="panel-heading"><span class="section-number">01 / REGISTRO</span><h3>Confirma tu asistencia</h3><p>Identifícate para registrar tu participación y elegir los regalos que llevarás.</p></div>
+          <form id="rsvpForm" class="rsvp-form">
+            <label for="guestName">NOMBRE DEL INVITADO</label>
+            <input id="guestName" name="guestName" type="text" maxlength="70" autocomplete="name" placeholder="Escribe tu nombre completo" required>
+            <button class="action-button" type="submit" id="confirmAttendance">CONFIRMARÉ MI ASISTENCIA ✓</button>
+            <p class="form-hint" id="rsvpStatus" role="status">Primero confirma tu asistencia para habilitar la lista de regalos.</p>
+          </form>
+        </section>
+
+        <section class="panel details-panel">
+          <div class="panel-heading"><span class="section-number">02 / AGENDA DEL JEFE</span><h3>Detalles del evento</h3><p>Estamos preparando cada detalle para recibirte.</p></div>
+          <div class="detail-list">
+            <div class="detail-row"><span>📆</span><div><small>FECHA</small><strong>7 de noviembre de 2026</strong><em class="date-warning">Por validar: esta fecha ya pasó</em></div></div>
+            <div class="detail-row"><span>⏰</span><div><small>HORA</small><strong>Próximamente</strong></div></div>
+            <div class="detail-row"><span>📌</span><div><small>DIRECCIÓN</small><strong>Próximamente</strong></div></div>
+            <div class="detail-row"><span>🗺️</span><div><small>UBICACIÓN</small><strong>El enlace de mapa se agregará aquí</strong></div></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel gifts-panel" id="giftsSection">
+        <div class="gifts-header">
+          <div><span class="section-number">03 / INVENTARIO DE BABY CORP.</span><h3>Lista de regalos</h3><p>Marca con una X los regalos que llevarás. Puedes seleccionar varios. Cada artículo se reservará para un solo invitado.</p></div>
+          <div class="gift-counter" id="giftCounter"><strong>0</strong><span>seleccionados</span></div>
+        </div>
+        <div id="giftNotice" class="gift-notice">Confirma tu asistencia para poder seleccionar regalos.</div>
+        <div id="giftList" class="gift-list" aria-label="Lista de regalos"></div>
+        <div class="gift-footer">
+          <p id="giftStatus" role="status">Las reservas compartidas aparecerán cuando la base de datos esté conectada.</p>
+          <button class="action-button gift-submit" type="button" id="reserveGifts" disabled>RESERVAR MIS REGALOS <span>↗</span></button>
+        </div>
+      </section>
+
+      <footer class="footer-card">
+        <div class="footer-star">✦</div>
+        <strong>¡GRACIAS POR SER PARTE DE ESTA GRAN AVENTURA!</strong>
+        <span>FRANCO SALVADOR · THE LITTLE BOSS</span>
+      </footer>
+      <p class="site-footnote">Una celebración llena de amor, ternura y mucha autoridad en pañales. ✦</p>
+    </div>
+  </section>
+
+  <audio id="eventMusic" src="assets/musica.mp3" preload="none" loop></audio>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
