@@ -1,10 +1,9 @@
 /*
   CONFIGURACIÓN PÚBLICA DE SUPABASE
-  - Pega aquí el Project URL y la Publishable key del proyecto.
-  - Es normal que estos dos valores sean visibles en una web estática.
-  - NUNCA pegues aquí una Secret key ni service_role.
+  La Publishable Key puede ser visible en una web estática.
+  Nunca colocar aquí una Secret key ni service_role.
 */
 window.FRANCO_SUPABASE_CONFIG = {
-  url: "",
-  publishableKey: ""
+  url: "https://gphqxjukhzjnlvmflygh.supabase.co",
+  publishableKey: "sb_publishable_8ZdLdMFHPTCW0lyOI7HvVA__7BD7Ieq"
 };
