@@ -56,16 +56,18 @@ El despliegue puede tardar unos minutos. Después de cada modificación, sube lo
 
 Cuando elijas la canción, nómbrala `musica.mp3` y colócala dentro de `assets/`. El botón de música ya está preparado para esa ruta. Los navegadores no permiten forzar la reproducción con sonido antes de una interacción del usuario; por eso el audio se inicia al pulsar **¡Sí, allí estaré!**.
 
-## 5. Revisar los registros
+## 5. Revisar y administrar los registros
 
-En Supabase > SQL Editor, ejecuta las consultas de `supabase/admin_queries.sql` para revisar:
+Para revisar los datos del evento, entra en Supabase > **Table Editor**:
 
-- Invitados que confirmaron.
-- Regalo e invitado asociado a cada reserva.
-- Regalos que siguen disponibles.
-- Conteo de confirmaciones y reservas.
+- `guest_confirmations`: invitados y confirmaciones.
+- `gift_reservation_details`: relación privada entre invitados y regalos.
+- `gift_reservations`: artículos que ya no están disponibles.
+- `gift_catalog`: catálogo de regalos.
 
-La vista de administrador todavía no está incluida. Las consultas se ejecutan desde tu cuenta propietaria de Supabase, no desde la web pública.
+La disponibilidad se determina por la existencia de una fila en `gift_reservations`. Para liberar un regalo reservado por error, elimina la fila correspondiente de esa tabla; la fila de detalle se elimina automáticamente por la relación `ON DELETE CASCADE`.
+
+No elimines directamente un invitado que tenga reservas sin liberar antes sus artículos. La gestión administrativa se realiza desde el Dashboard de Supabase, no desde la web pública.
 
 ## 6. Datos pendientes antes de compartir
 
