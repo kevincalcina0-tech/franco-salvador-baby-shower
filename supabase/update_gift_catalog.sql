@@ -1,15 +1,3 @@
--- ACTUALIZACIÓN DEL CATÁLOGO DEL BABY SHOWER DE FRANCO SALVADOR
--- Esta migración sustituye los 24 regalos anteriores por los 41 de la hoja "Detalles".
---
--- IMPORTANTE:
--- 1) La operación LIBERA TODAS las reservas actuales de regalos.
--- 2) Por ON DELETE CASCADE también elimina sus filas de gift_reservation_details.
--- 3) NO elimina los nombres ni las confirmaciones de asistencia en guest_confirmations.
--- 4) Ejecutar una sola vez desde Supabase > SQL Editor con una cuenta administradora.
---
--- Revisa primero los datos actuales en Table Editor. Si necesitas conservar reservas reales,
--- no ejecutes esta migración hasta decidir cómo trasladarlas al nuevo catálogo.
-
 begin;
 
 delete from public.gift_reservations;
@@ -111,7 +99,3 @@ grant execute on function public.reserve_gifts(uuid, text[]) to anon, authentica
 
 
 commit;
-
--- Verificación posterior (ejecutar como consulta aparte):
--- select count(*) as total_regalos from public.gift_catalog; -- debe devolver 41
--- select count(*) as regalos_reservados from public.gift_reservations; -- debe devolver 0
