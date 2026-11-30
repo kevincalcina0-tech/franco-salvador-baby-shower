@@ -8,7 +8,7 @@ Sitio estático de dos pantallas, con estética azul/celeste inspirada en el con
 - Al pulsar el botón se abre la invitación y se intenta reproducir `assets/musica.mp3`.
 - Formulario para registrar el nombre y la asistencia.
 - Información del evento con fecha, hora y dirección pendientes de validar.
-- Lista interactiva de 24 regalos, con selección mediante una X.
+- Lista interactiva de 41 regalos, con selección mediante una X.
 - Supabase para compartir reservas entre todos los invitados, evitar regalos duplicados y actualizar la lista en tiempo real.
 - En modo sin configurar, la página funciona como demostración local y avisa que las reservas no se comparten.
 
@@ -71,11 +71,18 @@ No elimines directamente un invitado que tenga reservas sin liberar antes sus ar
 
 ## 6. Datos pendientes antes de compartir
 
-- Confirmar la fecha: actualmente el proyecto muestra **7 de noviembre de 2026**, que ya pasó respecto al 27 de noviembre de 2026.
-- Completar hora y dirección.
+- Confirmar la fecha: fecha del evento: **7 de diciembre de 2026**, a las **6:30 p. m.**
+- Ubicación: Local 3 de Diciembre, distrito Coronel Gregorio Albarracín Lanchipa, Tacna. Coordenadas: 18°01'58.3"S 70°14'59.6"W.
 - Confirmar los nombres de los padres, si se mostrarán.
 - Agregar el MP3 elegido.
 
 ## Seguridad de la base de datos
 
 El SQL habilita RLS. Los visitantes pueden leer el catálogo y los identificadores de regalos ya reservados, pero no pueden consultar nombres de invitados ni los detalles privados de reservas. La asistencia y las reservas se registran mediante funciones SQL controladas. La publicación `supabase_realtime` se configura para que los artículos reservados se actualicen en las páginas abiertas. La clave pública no sustituye a RLS: conserva las políticas y no publiques nunca claves secretas.
+
+
+## Catálogo actualizado
+
+La lista de regalos se basa en los 41 renglones de la sección «Detalles» del presupuesto compartido. Las unidades repetidas de pañales Huggies Dermacare (dos talla P y cuatro talla M) se muestran como unidades independientes.
+
+Para actualizar una base de datos ya existente, revisar y ejecutar una sola vez `supabase/update_gift_catalog.sql`. Esta migración libera todas las reservas anteriores y conserva los registros de confirmación de invitados.
