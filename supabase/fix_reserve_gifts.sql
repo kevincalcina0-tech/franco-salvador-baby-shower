@@ -9,21 +9,17 @@ declare
   v_inserted_gift_id text;
   v_guest_record public.guest_confirmations%rowtype;
 begin
-  select gc.*
-    into v_guest_record
+  select gc.* into v_guest_record
   from public.guest_confirmations as gc
-  where gc.id = p_guest_id
-    and gc.attending = true;
+  where gc.id = p_guest_id and gc.attending = true;
 
   if not found then
     raise exception 'Primero registra tu asistencia';
   end if;
-
   if p_gift_ids is null or coalesce(array_length(p_gift_ids, 1), 0) = 0 then
     raise exception 'Selecciona al menos un regalo';
   end if;
-
-  if array_length(p_gift_ids, 1) > 24 then
+  if array_length(p_gift_ids, 1) > 41 then
     raise exception 'La selección supera el número de artículos de la lista';
   end if;
 
@@ -32,7 +28,6 @@ begin
     from unnest(p_gift_ids) as gift_input(gift_id)
   loop
     v_inserted_gift_id := null;
-
     insert into public.gift_reservations as reservation (gift_id)
     select catalog.id
     from public.gift_catalog as catalog
@@ -43,12 +38,9 @@ begin
     if v_inserted_gift_id is not null then
       insert into public.gift_reservation_details (gift_id, guest_id, guest_name)
       values (v_inserted_gift_id, v_guest_record.id, v_guest_record.guest_name);
-
-      return query
-      select v_inserted_gift_id, true;
+      return query select v_inserted_gift_id, true;
     else
-      return query
-      select v_gift_to_reserve, false;
+      return query select v_gift_to_reserve, false;
     end if;
   end loop;
 end;
