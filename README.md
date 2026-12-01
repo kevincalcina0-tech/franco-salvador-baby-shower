@@ -62,7 +62,7 @@ Para revisar los datos del evento, entra en Supabase > **Table Editor**:
 
 - `guest_confirmations`: invitados y confirmaciones.
 - `gift_reservation_details`: relación privada entre invitados y regalos.
-- `gift_reservations`: artículos que ya no están disponibles.
+- `gift_reservations`: artículos reservados; incluye `guest_name` para identificar al invitado desde el panel de Supabase.
 - `gift_catalog`: catálogo de regalos.
 
 La disponibilidad se determina por la existencia de una fila en `gift_reservations`. Para liberar un regalo reservado por error, elimina la fila correspondiente de esa tabla; la fila de detalle se elimina automáticamente por la relación `ON DELETE CASCADE`.
@@ -72,7 +72,7 @@ No elimines directamente un invitado que tenga reservas sin liberar antes sus ar
 ## 6. Datos pendientes antes de compartir
 
 - Confirmar la fecha: fecha del evento: **7 de diciembre de 2026**, a las **6:30 p. m.**
-- Ubicación: Local 3 de Diciembre, distrito Coronel Gregorio Albarracín Lanchipa, Tacna. Coordenadas: 18°01'58.3"S 70°14'59.6"W.
+- Ubicación: Local 3 de Diciembre, distrito Coronel Gregorio Albarracín Lanchipa, Tacna. Coordenadas: 18°01'58.9"S 70°14'59.1"W.
 - Confirmar los nombres de los padres, si se mostrarán.
 - Agregar el MP3 elegido.
 
@@ -86,3 +86,10 @@ El SQL habilita RLS. Los visitantes pueden leer el catálogo y los identificador
 La lista de regalos se basa en los 41 renglones de la sección «Detalles» del presupuesto compartido. Las unidades repetidas de pañales Huggies Dermacare (dos talla P y cuatro talla M) se muestran como unidades independientes.
 
 Para actualizar una base de datos ya existente, revisar y ejecutar una sola vez `supabase/update_gift_catalog.sql`. Esta migración libera todas las reservas anteriores y conserva los registros de confirmación de invitados.
+
+
+## Mostrar el nombre del invitado junto a cada reserva
+
+En una base existente, ejecuta una sola vez `supabase/add_guest_name_to_reservations.sql`. Esto agrega `guest_name` a `gift_reservations`, copia los nombres de las reservas actuales y actualiza la función para las nuevas selecciones. El nombre queda visible en el Table Editor de Supabase, mientras que los permisos de la web pública siguen limitados a `gift_id`.
+
+Para eliminar una reserva de prueba, elimina la fila correspondiente en `gift_reservations`; el detalle relacionado se elimina automáticamente. Esto libera el regalo, pero conserva la confirmación de asistencia del invitado.
