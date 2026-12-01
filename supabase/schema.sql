@@ -16,6 +16,7 @@ create table if not exists public.gift_catalog (
 -- Solo contiene el identificador del regalo reservado; no expone el nombre del invitado.
 create table if not exists public.gift_reservations (
   gift_id text primary key references public.gift_catalog(id),
+  guest_name text,
   reserved_at timestamptz not null default now()
 );
 
@@ -26,6 +27,14 @@ create table if not exists public.gift_reservation_details (
   guest_name text not null,
   reserved_at timestamptz not null default now()
 );
+
+-- Agrega el nombre al registro visible en el Table Editor, también en proyectos existentes.
+alter table public.gift_reservations add column if not exists guest_name text;
+update public.gift_reservations as reservations
+set guest_name = details.guest_name
+from public.gift_reservation_details as details
+where details.gift_id = reservations.gift_id
+  and reservations.guest_name is distinct from details.guest_name;
 
 insert into public.gift_catalog (id, name, sort_order) values
   ('eucerin-shampoo','Shampoo Eucerin',1),
@@ -168,8 +177,8 @@ begin
     from unnest(p_gift_ids) as gift_input(gift_id)
   loop
     v_inserted_gift_id := null;
-    insert into public.gift_reservations as reservation (gift_id)
-    select catalog.id
+    insert into public.gift_reservations as reservation (gift_id, guest_name)
+    select catalog.id, v_guest_record.guest_name
     from public.gift_catalog as catalog
     where catalog.id = v_gift_to_reserve
     on conflict on constraint gift_reservations_pkey do nothing
