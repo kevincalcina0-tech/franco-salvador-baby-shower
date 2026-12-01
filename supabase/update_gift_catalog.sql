@@ -1,5 +1,7 @@
 begin;
 
+alter table public.gift_reservations add column if not exists guest_name text;
+
 delete from public.gift_reservations;
 delete from public.gift_catalog;
 
@@ -76,8 +78,8 @@ begin
     from unnest(p_gift_ids) as gift_input(gift_id)
   loop
     v_inserted_gift_id := null;
-    insert into public.gift_reservations as reservation (gift_id)
-    select catalog.id
+    insert into public.gift_reservations as reservation (gift_id, guest_name)
+    select catalog.id, v_guest_record.guest_name
     from public.gift_catalog as catalog
     where catalog.id = v_gift_to_reserve
     on conflict on constraint gift_reservations_pkey do nothing
