@@ -1,5 +1,4 @@
--- Ejecutar una sola vez en Supabase > SQL Editor para actualizar una base existente.
--- Agrega el nombre del invitado a gift_reservations sin exponerlo a visitantes.
+
 begin;
 
 alter table public.gift_reservations
