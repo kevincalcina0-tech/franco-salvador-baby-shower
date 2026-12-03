@@ -20,6 +20,3 @@
 .map-link{display:inline-flex;align-items:center;gap:6px;margin-top:2px;color:#0878df;font-size:.82rem;font-weight:1000;text-decoration:none;border-bottom:1px solid #0878df55;padding-bottom:2px}
 .map-link:hover{color:#064a9a;border-bottom-color:#064a9a}
 .coordinate-note{display:block;margin-top:5px;color:#7991aa;font-size:.64rem;font-weight:700;letter-spacing:.03em}
-
-/* Número visible de cada artículo en el inventario de regalos. */
-.gift-number{display:grid;place-items:center;min-width:32px;height:27px;flex:0 0 32px;padding:0 4px;border:1px solid #c7e5fa;border-radius:8px;background:#e8f5ff;color:#0758b8;font-size:.68rem;font-weight:1000;letter-spacing:.01em;font-variant-numeric:tabular-nums;}
