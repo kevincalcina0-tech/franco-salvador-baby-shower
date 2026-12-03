@@ -89,7 +89,8 @@ insert into public.gift_catalog (id, name, sort_order) values
   ('silla-auto-bebe','Silla de auto para bebé',50),
   ('biberon-vidrio-mediano','Biberón de vidrio mediano',51),
   ('saquito-para-dormir','Saquito (bolsita) para dormir',52),
-  ('set-gorra-medias-baberos','Set de gorra, medias y baberos',53)
+  ('set-gorra-medias-baberos','Set de gorra, medias y baberos',53),
+  ('canguro-para-bebe','Canguro para bebé',54)
 on conflict (id) do update set name = excluded.name, sort_order = excluded.sort_order;
 
 
@@ -180,7 +181,7 @@ begin
   if p_gift_ids is null or coalesce(array_length(p_gift_ids, 1), 0) = 0 then
     raise exception 'Selecciona al menos un regalo';
   end if;
-  if array_length(p_gift_ids, 1) > 53 then
+  if array_length(p_gift_ids, 1) > 54 then
     raise exception 'La selección supera el número de artículos de la lista';
   end if;
 
