@@ -33,7 +33,7 @@ begin
   if p_gift_ids is null or coalesce(array_length(p_gift_ids, 1), 0) = 0 then
     raise exception 'Selecciona al menos un regalo';
   end if;
-  if array_length(p_gift_ids, 1) > 53 then
+  if array_length(p_gift_ids, 1) > 54 then
     raise exception 'La selección supera el número de artículos de la lista';
   end if;
 
