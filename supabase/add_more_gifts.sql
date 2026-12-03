@@ -1,8 +1,7 @@
--- Migración ADITIVA: incorpora 12 regalos nuevos sin borrar reservas ni invitados.
--- Ejecutar una sola vez en Supabase > SQL Editor. Se puede volver a ejecutar sin duplicar estos IDs.
+
 begin;
 
--- Garantiza la columna de nombre para reservas existentes y futuras.
+
 alter table public.gift_reservations add column if not exists guest_name text;
 update public.gift_reservations as reservations
 set guest_name = details.guest_name
@@ -10,7 +9,7 @@ from public.gift_reservation_details as details
 where details.gift_id = reservations.gift_id
   and reservations.guest_name is distinct from details.guest_name;
 
--- Inserta únicamente los artículos nuevos. No elimina ni modifica reservas existentes.
+
 insert into public.gift_catalog (id, name, sort_order) values
   ('aspirador-nasal','Aspirador nasal',42),
   ('termo-bebe','Termo para bebé',43),
@@ -26,7 +25,7 @@ insert into public.gift_catalog (id, name, sort_order) values
   ('set-gorra-medias-baberos','Set de gorra, medias y baberos',53)
 on conflict do nothing;
 
--- Actualiza el límite técnico para permitir el catálogo ampliado.
+
 create or replace function public.reserve_gifts(p_guest_id uuid, p_gift_ids text[])
 returns table(gift_id text, reserved boolean)
 language plpgsql
