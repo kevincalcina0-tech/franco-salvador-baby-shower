@@ -77,7 +77,19 @@ insert into public.gift_catalog (id, name, sort_order) values
   ('panal-huggies-dermacare-m-01','Pañal Huggies Dermacare – talla M (1 de 4)',38),
   ('panal-huggies-dermacare-m-02','Pañal Huggies Dermacare – talla M (2 de 4)',39),
   ('panal-huggies-dermacare-m-03','Pañal Huggies Dermacare – talla M (3 de 4)',40),
-  ('panal-huggies-dermacare-m-04','Pañal Huggies Dermacare – talla M (4 de 4)',41)
+  ('panal-huggies-dermacare-m-04','Pañal Huggies Dermacare – talla M (4 de 4)',41),
+  ('aspirador-nasal','Aspirador nasal',42),
+  ('termo-bebe','Termo para bebé',43),
+  ('set-limpieza-biberones','Set de limpieza de biberones',44),
+  ('set-alimentacion','Set de alimentación',45),
+  ('bolso-panalera','Bolso pañalera',46),
+  ('gimnasio-bebe','Gimnasio para bebé',47),
+  ('eucerin-baby-crema-corporal','Eucerin Baby – crema corporal',48),
+  ('juguetes-estimulacion','Juguetes para la estimulación',49),
+  ('silla-auto-bebe','Silla de auto para bebé',50),
+  ('biberon-vidrio-mediano','Biberón de vidrio mediano',51),
+  ('saquito-para-dormir','Saquito (bolsita) para dormir',52),
+  ('set-gorra-medias-baberos','Set de gorra, medias y baberos',53)
 on conflict (id) do update set name = excluded.name, sort_order = excluded.sort_order;
 
 
@@ -168,7 +180,7 @@ begin
   if p_gift_ids is null or coalesce(array_length(p_gift_ids, 1), 0) = 0 then
     raise exception 'Selecciona al menos un regalo';
   end if;
-  if array_length(p_gift_ids, 1) > 41 then
+  if array_length(p_gift_ids, 1) > 53 then
     raise exception 'La selección supera el número de artículos de la lista';
   end if;
 
