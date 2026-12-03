@@ -109,7 +109,7 @@
       input.type = 'checkbox';
       input.value = gift.id;
       input.disabled = reserved || !attendanceConfirmed;
-      input.setAttribute('aria-label', `Seleccionar regalo número ${index + 1}: ${gift.name}`);
+      input.setAttribute('aria-label', `Seleccionar ${gift.name}`);
       input.addEventListener('change', () => {
         label.classList.toggle('selected', input.checked);
         updateReservationButton();
@@ -117,9 +117,6 @@
       const check = document.createElement('span');
       check.className = 'gift-check';
       check.textContent = '×';
-      const number = document.createElement('span');
-      number.className = 'gift-number';
-      number.textContent = `#${String(index + 1).padStart(2, '0')}`;
       const emoji = document.createElement('span');
       emoji.className = 'gift-emoji';
       emoji.textContent = gift.emoji;
@@ -141,7 +138,7 @@
         note.textContent = 'Ya reservado';
         text.appendChild(note);
       }
-      label.append(input, check, number, emoji, text);
+      label.append(input, check, emoji, text);
       giftList.appendChild(label);
     });
     updateReservationButton();
