@@ -42,7 +42,19 @@
     ['panal-huggies-dermacare-m-01',"Pañal Huggies Dermacare – talla M (1 de 4)",'👶',""],
     ['panal-huggies-dermacare-m-02',"Pañal Huggies Dermacare – talla M (2 de 4)",'👶',""],
     ['panal-huggies-dermacare-m-03',"Pañal Huggies Dermacare – talla M (3 de 4)",'👶',""],
-    ['panal-huggies-dermacare-m-04',"Pañal Huggies Dermacare – talla M (4 de 4)",'👶',""]
+    ['panal-huggies-dermacare-m-04',"Pañal Huggies Dermacare – talla M (4 de 4)",'👶',""],
+    ['aspirador-nasal',"Aspirador nasal",'👃',""],
+    ['termo-bebe',"Termo para bebé",'🧊',""],
+    ['set-limpieza-biberones',"Set de limpieza de biberones",'🧽',""],
+    ['set-alimentacion',"Set de alimentación",'🍽️',""],
+    ['bolso-panalera',"Bolso pañalera",'👜',""],
+    ['gimnasio-bebe',"Gimnasio para bebé",'🧸',""],
+    ['eucerin-baby-crema-corporal',"Eucerin Baby – crema corporal",'🧴',""],
+    ['juguetes-estimulacion',"Juguetes para la estimulación",'🧩',""],
+    ['silla-auto-bebe',"Silla de auto para bebé",'🚗',""],
+    ['biberon-vidrio-mediano',"Biberón de vidrio mediano",'🍼',""],
+    ['saquito-para-dormir',"Saquito (bolsita) para dormir",'🌙',""],
+    ['set-gorra-medias-baberos',"Set de gorra, medias y baberos",'🧢',""]
   ].map(([id,name,emoji,note], index) => ({ id, name, emoji, note, sortOrder:index+1 }));
 
   const $ = (id) => document.getElementById(id);
