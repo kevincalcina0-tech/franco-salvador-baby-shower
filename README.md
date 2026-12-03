@@ -8,7 +8,7 @@ Sitio estático de dos pantallas, con estética azul/celeste inspirada en el con
 - Al pulsar el botón se abre la invitación y se intenta reproducir `assets/musica.mp3`.
 - Formulario para registrar el nombre y la asistencia.
 - Información del evento con fecha, hora y dirección pendientes de validar.
-- Lista interactiva de 41 regalos, con selección mediante una X.
+- Lista interactiva de 53 regalos, con selección mediante una X.
 - Supabase para compartir reservas entre todos los invitados, evitar regalos duplicados y actualizar la lista en tiempo real.
 - En modo sin configurar, la página funciona como demostración local y avisa que las reservas no se comparten.
 
@@ -85,7 +85,7 @@ El SQL habilita RLS. Los visitantes pueden leer el catálogo y los identificador
 
 La lista de regalos se basa en los 41 renglones de la sección «Detalles» del presupuesto compartido. Las unidades repetidas de pañales Huggies Dermacare (dos talla P y cuatro talla M) se muestran como unidades independientes.
 
-Para actualizar una base de datos ya existente, revisar y ejecutar una sola vez `supabase/update_gift_catalog.sql`. Esta migración libera todas las reservas anteriores y conserva los registros de confirmación de invitados.
+Para añadir los 12 artículos nuevos a una base ya distribuida, ejecuta `supabase/add_more_gifts.sql`. Es una migración aditiva: no borra ni modifica las reservas ni las confirmaciones existentes. El archivo histórico `supabase/update_gift_catalog.sql` reinicia las reservas y no debe ejecutarse para ampliar el catálogo.
 
 
 ## Mostrar el nombre del invitado junto a cada reserva
@@ -93,3 +93,8 @@ Para actualizar una base de datos ya existente, revisar y ejecutar una sola vez 
 En una base existente, ejecuta una sola vez `supabase/add_guest_name_to_reservations.sql`. Esto agrega `guest_name` a `gift_reservations`, copia los nombres de las reservas actuales y actualiza la función para las nuevas selecciones. El nombre queda visible en el Table Editor de Supabase, mientras que los permisos de la web pública siguen limitados a `gift_id`.
 
 Para eliminar una reserva de prueba, elimina la fila correspondiente en `gift_reservations`; el detalle relacionado se elimina automáticamente. Esto libera el regalo, pero conserva la confirmación de asistencia del invitado.
+
+
+## Catálogo ampliado sin perder reservas
+
+El catálogo ahora contiene 53 artículos. Para actualizar una base ya utilizada, ejecuta una sola vez `supabase/add_more_gifts.sql`. El script agrega los 12 artículos al final, actualiza el límite técnico de la función de reservas y conserva todas las filas existentes en `gift_reservations`, `gift_reservation_details` y `guest_confirmations`.
