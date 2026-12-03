@@ -8,7 +8,7 @@ Sitio estático de dos pantallas, con estética azul/celeste inspirada en el con
 - Al pulsar el botón se abre la invitación y se intenta reproducir `assets/musica.mp3`.
 - Formulario para registrar el nombre y la asistencia.
 - Información del evento con fecha, hora y dirección pendientes de validar.
-- Lista interactiva de 53 regalos, con selección mediante una X.
+- Lista interactiva de 54 regalos, con selección mediante una X.
 - Supabase para compartir reservas entre todos los invitados, evitar regalos duplicados y actualizar la lista en tiempo real.
 - En modo sin configurar, la página funciona como demostración local y avisa que las reservas no se comparten.
 
@@ -98,3 +98,5 @@ Para eliminar una reserva de prueba, elimina la fila correspondiente en `gift_re
 ## Catálogo ampliado sin perder reservas
 
 El catálogo ahora contiene 53 artículos. Para actualizar una base ya utilizada, ejecuta una sola vez `supabase/add_more_gifts.sql`. El script agrega los 12 artículos al final, actualiza el límite técnico de la función de reservas y conserva todas las filas existentes en `gift_reservations`, `gift_reservation_details` y `guest_confirmations`.
+
+El último artículo añadido es el n.º 54: Canguro para bebé.
