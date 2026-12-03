@@ -85,7 +85,7 @@ El SQL habilita RLS. Los visitantes pueden leer el catálogo y los identificador
 
 La lista de regalos se basa en los 41 renglones de la sección «Detalles» del presupuesto compartido. Las unidades repetidas de pañales Huggies Dermacare (dos talla P y cuatro talla M) se muestran como unidades independientes.
 
-Para añadir los 12 artículos nuevos a una base ya distribuida, ejecuta `supabase/add_more_gifts.sql`. Es una migración aditiva: no borra ni modifica las reservas ni las confirmaciones existentes. El archivo histórico `supabase/update_gift_catalog.sql` reinicia las reservas y no debe ejecutarse para ampliar el catálogo.
+Para añadir los 13 artículos nuevos a una base ya distribuida, ejecuta `supabase/add_more_gifts.sql`. Es una migración aditiva: no borra ni modifica las reservas ni las confirmaciones existentes. El archivo histórico `supabase/update_gift_catalog.sql` reinicia las reservas y no debe ejecutarse para ampliar el catálogo.
 
 
 ## Mostrar el nombre del invitado junto a cada reserva
@@ -97,6 +97,6 @@ Para eliminar una reserva de prueba, elimina la fila correspondiente en `gift_re
 
 ## Catálogo ampliado sin perder reservas
 
-El catálogo ahora contiene 53 artículos. Para actualizar una base ya utilizada, ejecuta una sola vez `supabase/add_more_gifts.sql`. El script agrega los 12 artículos al final, actualiza el límite técnico de la función de reservas y conserva todas las filas existentes en `gift_reservations`, `gift_reservation_details` y `guest_confirmations`.
+El catálogo ahora contiene 54 artículos numerados del 01 al 54. El número aparece en cada tarjeta de regalo para que invitados y administradores puedan identificarlo. Para actualizar una base ya utilizada, ejecuta `supabase/add_more_gifts.sql`. El script agrega los 13 artículos incorporados desde la lista inicial, actualiza el límite técnico de la función de reservas y conserva todas las filas existentes en `gift_reservations`, `gift_reservation_details` y `guest_confirmations`.
 
-El último artículo añadido es el n.º 54: Canguro para bebé.
+El último artículo añadido es el n.º 54: Canguro para bebé. En Supabase, la columna `sort_order` corresponde al número visible en la invitación.
